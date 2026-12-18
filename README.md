@@ -8,8 +8,6 @@ The platform also enables secure doctor-patient connectivity, allowing patients 
 
 **Live Application:** [https://lablens.duckdns.org](https://lablens.duckdns.org)
 
-> **Disclaimer:** LabLens is an academic learning project. It is not a medical device and does not replace professional medical advice, diagnosis, or treatment.
-
 ---
 
 ## Table of Contents
