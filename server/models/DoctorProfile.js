@@ -22,6 +22,11 @@ const doctorProfileSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default: ''
+    },
+    verificationStatus: {
+      type: String,
+      enum: ['pending', 'verified', 'rejected'],
+      default: 'pending'
     }
   },
   {

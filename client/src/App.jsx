@@ -1,27 +1,33 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import OnboardingPage from './pages/OnboardingPage';
-import DashboardPage from './pages/DashboardPage';
-import AddReportPage from './pages/AddReportPage';
-import ReportDetailPage from './pages/ReportDetailPage';
-import TrendsPage from './pages/TrendsPage';
-import ComparePage from './pages/ComparePage';
-import BiomarkerGuidePage from './pages/BiomarkerGuidePage';
-import ProfilePage from './pages/ProfilePage';
-import HealthAdvisoryPage from './pages/HealthAdvisoryPage';
-import NotFoundPage from './pages/NotFoundPage';
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const OnboardingPage = lazy(() => import('./pages/OnboardingPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const AddReportPage = lazy(() => import('./pages/AddReportPage'));
+const ReportDetailPage = lazy(() => import('./pages/ReportDetailPage'));
+const TrendsPage = lazy(() => import('./pages/TrendsPage'));
+const ComparePage = lazy(() => import('./pages/ComparePage'));
+const BiomarkerGuidePage = lazy(() => import('./pages/BiomarkerGuidePage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const HealthAdvisoryPage = lazy(() => import('./pages/HealthAdvisoryPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 // Doctor Pages
-import DoctorDashboardPage from './pages/DoctorDashboardPage';
-import DoctorRequestsPage from './pages/DoctorRequestsPage';
-import DoctorPatientDetailPage from './pages/DoctorPatientDetailPage';
+const DoctorDashboardPage = lazy(() => import('./pages/DoctorDashboardPage'));
+const DoctorRequestsPage = lazy(() => import('./pages/DoctorRequestsPage'));
+const DoctorPatientDetailPage = lazy(() => import('./pages/DoctorPatientDetailPage'));
+
+const PageFallback = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '50vh', color: 'var(--text-muted)' }}>
+    Loading...
+  </div>
+);
 
 function App() {
   return (
@@ -30,7 +36,8 @@ function App() {
         <div className="app-container">
           <Navbar />
           <main className="main-content">
-            <Routes>
+            <Suspense fallback={<PageFallback />}>
+              <Routes>
               {/* Public Routes */}
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
@@ -145,6 +152,7 @@ function App() {
               {/* Fallback Catch-all 404 Route */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </Suspense>
           </main>
         </div>
       </Router>

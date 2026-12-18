@@ -158,7 +158,9 @@ const AddReportPage = () => {
           normalRangeHigh: p.normalRangeHigh !== null && p.normalRangeHigh !== undefined ? String(p.normalRangeHigh) : '',
           referenceText: p.referenceText || '',
           status,
-          confidence: p.confidence || 'high'
+          confidence: p.confidence || 'high',
+          needsReview: Boolean(p.needsReview),
+          reviewReason: p.reviewReason || ''
         };
       });
 
@@ -167,8 +169,8 @@ const AddReportPage = () => {
         type: 'SET_ALL_FIELDS',
         payload: {
           labName: metadata.labName || 'Diagnostic Laboratory',
-          testDate: metadata.testDate || new Date().toISOString().split('T')[0],
-          collectionDate: metadata.collectionDate || metadata.testDate || new Date().toISOString().split('T')[0],
+          testDate: metadata.testDate || '',
+          collectionDate: metadata.collectionDate || metadata.testDate || '',
           sampleType: metadata.sampleType || 'Venous Blood',
           notes: `Uploaded from ${selectedFile.name} on ${new Date().toLocaleDateString()}. Extracted ${extractedParams.length} biomarkers.`,
           parameters: extractedParams.length > 0 ? extractedParams : [
@@ -536,6 +538,12 @@ const AddReportPage = () => {
                                 onChange={(e) => dispatch({ type: 'UPDATE_PARAM', index: idx, field: 'name', value: e.target.value })}
                                 onBlur={(e) => handleNameBlur(idx, e.target.value)}
                               />
+                              {(param.needsReview || (param.resultType === 'text' && !param.textValue?.trim())) && (
+                                <div className="confidence-warning-badge" title={param.reviewReason || 'Please enter a valid result or remove this row before saving.'}>
+                                  <AlertCircle size={12} />
+                                  <span>Needs review</span>
+                                </div>
+                              )}
                               {!isRecognized && param.name && (
                                 <div className="confidence-warning-badge" title="This biomarker was not matched against the canonical database. Values will still be saved.">
                                   <AlertCircle size={12} />
@@ -547,14 +555,29 @@ const AddReportPage = () => {
 
                             {/* Measured Value */}
                             <td>
-                              <input
-                                type="text"
-                                className={`param-input-sm number-cell ${paramErr?.value ? 'has-error' : ''}`}
-                                placeholder="e.g. 14.2"
-                                value={param.value}
-                                onChange={(e) => dispatch({ type: 'UPDATE_PARAM', index: idx, field: 'value', value: e.target.value })}
-                              />
-                              {paramErr?.value && <p className="form-error" style={{ fontSize: '0.75rem' }}>{paramErr.value}</p>}
+                              {param.resultType === 'text' ? (
+                                <>
+                                  <input
+                                    type="text"
+                                    className={`param-input-sm ${paramErr?.textValue ? 'has-error' : ''}`}
+                                    placeholder="e.g. Negative"
+                                    value={param.textValue}
+                                    onChange={(e) => dispatch({ type: 'UPDATE_PARAM', index: idx, field: 'textValue', value: e.target.value })}
+                                  />
+                                  {paramErr?.textValue && <p className="form-error" style={{ fontSize: '0.75rem' }}>{paramErr.textValue}</p>}
+                                </>
+                              ) : (
+                                <>
+                                  <input
+                                    type="text"
+                                    className={`param-input-sm number-cell ${paramErr?.value ? 'has-error' : ''}`}
+                                    placeholder="e.g. 14.2"
+                                    value={param.value}
+                                    onChange={(e) => dispatch({ type: 'UPDATE_PARAM', index: idx, field: 'value', value: e.target.value })}
+                                  />
+                                  {paramErr?.value && <p className="form-error" style={{ fontSize: '0.75rem' }}>{paramErr.value}</p>}
+                                </>
+                              )}
                             </td>
 
                             {/* Unit */}

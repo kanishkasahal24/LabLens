@@ -9,7 +9,7 @@ const ProtectedRoute = ({ children, roles }) => {
   if (loading) {
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh' }}>
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>Loading clinical session...</div>
+        <div style={{ color: 'var(--text-muted)', fontSize: '0.9375rem' }}>Loading...</div>
       </div>
     );
   }

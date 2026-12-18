@@ -57,7 +57,7 @@ const Hero = () => {
         <div className="hero-trust-bar">
           <div className="trust-item">
             <ShieldCheck size={16} aria-hidden="true" />
-            <span>Private & Encrypted</span>
+            <span>Role-Based Access Control</span>
           </div>
           <div className="trust-item">
             <CheckCircle2 size={16} aria-hidden="true" />
@@ -74,7 +74,7 @@ const Hero = () => {
         <div className="hero-visual-card">
           <div className="visual-card-header">
             <div>
-              <span className="visual-card-tag">Latest Analysis</span>
+              <span className="visual-card-tag">Sample Report Preview</span>
               <h3 className="visual-card-title">Comprehensive Metabolic Panel</h3>
             </div>
             <span className="status-badge status-normal">

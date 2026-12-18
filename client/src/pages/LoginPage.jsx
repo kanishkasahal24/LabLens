@@ -143,32 +143,36 @@ const LoginPage = () => {
         </form>
 
         <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid var(--border-color)', textAlign: 'center' }}>
-          <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
-            Instant Demo Account Access:
-          </p>
+          {import.meta.env.VITE_DEMO_MODE === 'true' && (
+            <>
+              <p style={{ fontSize: '0.8125rem', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '8px' }}>
+                Instant Demo Account Access:
+              </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleDemoPatientLogin}
-              disabled={isSubmitting}
-              style={{ justifyContent: 'center', backgroundColor: '#F8FAFC' }}
-            >
-              <User size={14} />
-              <span>Demo Patient</span>
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleDemoDoctorLogin}
-              disabled={isSubmitting}
-              style={{ justifyContent: 'center', backgroundColor: '#F8FAFC' }}
-            >
-              <Stethoscope size={14} />
-              <span>Demo Doctor</span>
-            </button>
-          </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleDemoPatientLogin}
+                  disabled={isSubmitting}
+                  style={{ justifyContent: 'center', backgroundColor: '#F8FAFC' }}
+                >
+                  <User size={14} />
+                  <span>Demo Patient</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={handleDemoDoctorLogin}
+                  disabled={isSubmitting}
+                  style={{ justifyContent: 'center', backgroundColor: '#F8FAFC' }}
+                >
+                  <Stethoscope size={14} />
+                  <span>Demo Doctor</span>
+                </button>
+              </div>
+            </>
+          )}
 
           <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>
             Don't have an account?{' '}

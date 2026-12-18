@@ -7,6 +7,11 @@ const getParameterStatus = (value, low, high, resultType = 'numeric', textValue 
     const cleanText = textValue.trim().toLowerCase();
     const cleanRef = (referenceText || 'negative, nil, absent, clear').toLowerCase();
 
+    const normalPhrases = ['non-reactive', 'non reactive', 'not detected', 'not present', 'negative', 'nil', 'absent', 'clear', 'normal'];
+    if (normalPhrases.some((phrase) => cleanText === phrase || cleanText.includes(phrase))) {
+      return 'normal';
+    }
+
     // Check for abnormal text indicators
     const abnormalWords = ['positive', 'present', 'trace', '1+', '2+', '3+', '4+', 'reactive', 'abnormal', 'detected', 'cloudy', 'turbid'];
     const isAbnormal = abnormalWords.some((w) => cleanText.includes(w)) && !cleanRef.includes(cleanText);

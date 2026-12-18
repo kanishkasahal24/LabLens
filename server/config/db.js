@@ -1,3 +1,9 @@
+
+const dns = require('dns');
+
+// Use public DNS servers for MongoDB Atlas SRV lookup
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 const mongoose = require('mongoose');
 const { seedInitialData } = require('../seedData');
 
@@ -6,21 +12,20 @@ const connectDB = async () => {
     let mongoUri = process.env.MONGODB_URI;
 
     if (!mongoUri) {
-      console.warn('================================================================');
-      console.warn('[DEV WARNING] No MONGODB_URI specified in environment variables.');
-      console.warn('Starting temporary in-memory MongoDB instance for development...');
-      console.warn('Data will NOT persist across server restarts.');
-      console.warn('================================================================');
+      console.warn('No MONGODB_URI specified.');
+      console.warn('Starting temporary in-memory MongoDB...');
+
       const { MongoMemoryServer } = require('mongodb-memory-server');
       const mongoServer = await MongoMemoryServer.create();
       mongoUri = mongoServer.getUri();
     }
 
     const conn = await mongoose.connect(mongoUri);
+
     console.log(`MongoDB Connected: ${conn.connection.host}`);
 
-    // Auto-seed initial demo accounts & references if DB is empty
     await seedInitialData();
+
   } catch (error) {
     console.error(`Error connecting to MongoDB: ${error.message}`);
     process.exit(1);

@@ -40,6 +40,23 @@ const DoctorRequestsPage = () => {
     }
   };
 
+  const handleRevokeActiveLink = async (linkId) => {
+    try {
+      setActionMessage({ type: '', text: '' });
+      await api.delete(`/links/${linkId}`);
+      setActionMessage({
+        type: 'success',
+        text: 'Connection revoked successfully.'
+      });
+      fetchLinks();
+    } catch (err) {
+      setActionMessage({
+        type: 'error',
+        text: err.response?.data?.message || 'Failed to revoke connection'
+      });
+    }
+  };
+
   const pendingLinks = links.filter((l) => l.status === 'pending');
   const activeLinks = links.filter((l) => l.status === 'active');
   const revokedLinks = links.filter((l) => l.status === 'revoked');
@@ -164,7 +181,7 @@ const DoctorRequestsPage = () => {
                 </div>
                 <button
                   className="btn btn-danger btn-sm"
-                  onClick={() => handleUpdateStatus(link._id, 'revoked')}
+                  onClick={() => handleRevokeActiveLink(link._id)}
                 >
                   Revoke Connection
                 </button>

@@ -45,12 +45,12 @@ const SamplePreview = () => {
   return (
     <section className="landing-preview-section" aria-labelledby="preview-heading">
       <div className="section-header text-center">
-        <span className="section-pill">Interactive Live Demo</span>
+        <span className="section-pill">Sample Report Data</span>
         <h2 id="preview-heading" className="section-title">
           See How Your Lab Report Appears in LabLens
         </h2>
         <p className="section-subtitle">
-          Every parameter is parsed, classified against standard reference ranges, and mapped to clinical health categories.
+          Sample data for demonstration only. Every parameter is parsed, classified against standard reference ranges, and mapped to health categories.
         </p>
       </div>
 

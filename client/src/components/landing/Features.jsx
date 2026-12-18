@@ -21,7 +21,7 @@ const featuresData = [
   {
     icon: TrendingUp,
     title: 'Longitudinal Trend Trajectories',
-    description: 'Track individual biomarker progression over multiple visits with interactive charts, historical averages, standard deviations, and directional delta indicators.',
+    description: 'Track individual biomarker progression over multiple visits with interactive charts, historical averages, min/max ranges, and directional delta indicators.',
     badge: 'Visual Analytics'
   },
   {
@@ -45,7 +45,7 @@ const featuresData = [
   {
     icon: Stethoscope,
     title: 'Physician Link & Clinical Portal',
-    description: 'Share access with your doctor using unique practitioner codes. Physicians review verified biomarker rosters, flag critical risks, and add clinical remarks.',
+    description: 'Share read-only access with your doctor using unique practitioner codes. Physicians review verified biomarker rosters and monitor out-of-range risks.',
     badge: 'Doctor Collaboration'
   }
 ];

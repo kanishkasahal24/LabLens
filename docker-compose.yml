@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./server
+    container_name: lablens-backend
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    expose:
+      - "5000"
+    networks:
+      - lablens-network
+
+  frontend:
+    build: ./client
+    container_name: lablens-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /home/ubuntu/certbot/www:/var/www/certbot:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - backend
+    networks:
+      - lablens-network
+
+networks:
+  lablens-network:
+    external: true

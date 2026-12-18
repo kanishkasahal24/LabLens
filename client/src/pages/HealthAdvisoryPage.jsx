@@ -76,6 +76,7 @@ const HealthAdvisoryPage = () => {
 
   const { report, patient, advisory, vitalsGrid, criticalParameters } = data;
   const bmi = advisory?.bmiSummary || {};
+  const isNormalBmi = /^normal/i.test(bmi.category || '');
   const nutrition = advisory?.nutritionAndLifestyle || { dos: [], donts: [] };
   const retests = advisory?.suggestedRetests || [];
 
@@ -84,7 +85,7 @@ const HealthAdvisoryPage = () => {
       {/* Page Header */}
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
         <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: 'var(--primary-teal-light)', color: 'var(--primary-teal)', padding: '4px 10px', borderRadius: 'var(--radius-sm)', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '8px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', backgroundColor: 'var(--primary-teal-light)', color: 'var(--primary-crimson)', padding: '4px 10px', borderRadius: 'var(--radius-full)', fontSize: '0.8125rem', fontWeight: 600, marginBottom: '8px' }}>
             <Sparkles size={16} />
             <span>Smart Clinical Insights</span>
           </div>
@@ -94,13 +95,13 @@ const HealthAdvisoryPage = () => {
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="no-print" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <Link to={`/reports/${report.id}`} className="btn btn-secondary">
             <FileText size={16} />
             <span>View Full Report</span>
           </Link>
-          <button onClick={() => window.print()} className="btn btn-primary">
-            Download Advisory
+          <button type="button" onClick={() => window.print()} className="btn btn-primary">
+            Print / Save as PDF
           </button>
         </div>
       </div>
@@ -153,14 +154,15 @@ const HealthAdvisoryPage = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <p style={{ fontSize: '0.9375rem', color: 'var(--text-main)' }}>
-                Calculated BMI: <strong style={{ fontSize: '1.125rem', color: 'var(--primary-teal)' }}>{bmi.bmi ? `${bmi.bmi} kg/m²` : 'N/A'}</strong> — Category: <strong>{bmi.category}</strong>
+                Calculated BMI: <strong className="tabular-nums" style={{ fontSize: '1.125rem', color: 'var(--primary-crimson)' }}>{bmi.bmi ? `${bmi.bmi} kg/m²` : 'N/A'}</strong> — Category: <strong>{bmi.category || 'Not available'}</strong>
               </p>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                {bmi.details} | Routine Activity Level: <strong style={{ textTransform: 'capitalize' }}>{patient.activity}</strong>
-              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '6px' }}>
+                <span>Measurements: <strong>{bmi.details || 'Not provided'}</strong></span>
+                <span>Activity level: <strong style={{ textTransform: 'capitalize' }}>{patient.activity || 'Not provided'}</strong></span>
+              </div>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 14px', borderRadius: '20px', backgroundColor: bmi.category === 'Normal' ? 'var(--status-normal-bg)' : 'var(--status-high-bg)', color: bmi.category === 'Normal' ? 'var(--status-normal-text)' : 'var(--status-high-text)', fontWeight: 700, fontSize: '0.8125rem' }}>
-              {bmi.category} Weight Range
+            <div style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 14px', borderRadius: '9999px', backgroundColor: isNormalBmi ? 'var(--status-normal-bg)' : 'var(--status-high-bg)', color: isNormalBmi ? 'var(--status-normal-text)' : 'var(--status-high-text)', fontWeight: 700, fontSize: '0.8125rem' }}>
+              {bmi.category || 'Unknown'}
             </div>
           </div>
         </div>
@@ -169,8 +171,8 @@ const HealthAdvisoryPage = () => {
       {/* Nutrition & Lifestyle Action Plan: Do's and Don'ts */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '24px' }}>
         {/* DO's */}
-        <div className="card" style={{ borderTop: '4px solid #10B981' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', color: '#047857' }}>
+        <div className="card" style={{ borderTop: '4px solid var(--status-normal-text)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', color: 'var(--status-normal-text)' }}>
             <CheckCircle2 size={22} />
             <h3 style={{ fontSize: '1.0625rem', fontWeight: 700 }}>Recommended Actions (Do's)</h3>
           </div>

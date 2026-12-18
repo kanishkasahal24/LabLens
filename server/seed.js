@@ -17,6 +17,14 @@ const seedData = async () => {
   try {
     await connectDB();
 
+    // Always seed parameter references separately so they load without demo users
+    await seedParameterReferences();
+
+    if (process.env.SEED_DEMO !== 'true') {
+      console.log('Parameter references seeded. Skipping demo user/report seeding (set SEED_DEMO=true to enable).');
+      process.exit(0);
+    }
+
     console.log('Clearing existing database collections...');
     await User.deleteMany({});
     await DoctorProfile.deleteMany({});
@@ -24,7 +32,7 @@ const seedData = async () => {
     await Link.deleteMany({});
     await Report.deleteMany({});
 
-    // Seed Parameter References
+    // Re-seed Parameter References after clear
     await seedParameterReferences();
 
     console.log('Creating demo doctor...');
@@ -41,7 +49,8 @@ const seedData = async () => {
       user: doctorUser._id,
       licenseNumber: 'MD-98765',
       specialisation: 'Cardiology & Internal Medicine',
-      clinic: 'Metropolis Health Center'
+      clinic: 'Metropolis Health Center',
+      verificationStatus: 'verified'
     });
 
     console.log(`Doctor created: ${doctorUser.email} / Password123! (Code: ${doctorUser.doctorCode})`);

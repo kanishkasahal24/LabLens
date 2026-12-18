@@ -425,12 +425,13 @@ const getParameterReferences = async (req, res, next) => {
     }
 
     const { panel, search } = req.query;
+    const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const filter = {};
     if (panel && panel !== 'All') {
-      filter.panel = new RegExp(panel, 'i');
+      filter.panel = new RegExp(escapeRegExp(String(panel)), 'i');
     }
     if (search && search.trim()) {
-      const s = search.trim();
+      const s = escapeRegExp(search.trim());
       filter.$or = [
         { canonicalName: new RegExp(s, 'i') },
         { aliases: new RegExp(s, 'i') },
@@ -642,7 +643,7 @@ const parseReportPDF = async (req, res, next) => {
       return res.status(400).json({ message: 'Please upload a valid lab report PDF or image.' });
     }
 
-    const { extractTextFromPDF, extractTextWithOCR, extractMetadata, parseBiomarkersFromText } = require('../utils/pdfParser');
+    const { extractTextFromPDF, extractTextWithOCR, extractTextFromScannedPDF, extractMetadata, parseBiomarkersFromText } = require('../utils/pdfParser');
 
     const originalName = (req.file.originalname || '').toLowerCase();
     const mimeType = req.file.mimetype || '';
@@ -666,10 +667,10 @@ const parseReportPDF = async (req, res, next) => {
       try {
         rawText = await extractTextFromPDF(req.file.buffer);
       } catch (parseErr) {
-        // Fall back to OCR if digital parsing throws
+        // Fall back to scanned PDF OCR if digital parsing throws
         try {
           extractionMethod = 'ocr';
-          rawText = await extractTextWithOCR(req.file.buffer);
+          rawText = await extractTextFromScannedPDF(req.file.buffer);
         } catch (ocrErr) {
           return res.status(422).json({
             message: 'Unable to extract text from the document. The file may be password-protected or unreadable.'
@@ -677,11 +678,11 @@ const parseReportPDF = async (req, res, next) => {
         }
       }
 
-      // If digital PDF returned no characters (scanned PDF), run OCR
+      // If digital PDF returned no characters (scanned PDF), render pages to images and run OCR
       if (!rawText || rawText.trim().length === 0) {
         try {
           extractionMethod = 'ocr';
-          rawText = await extractTextWithOCR(req.file.buffer);
+          rawText = await extractTextFromScannedPDF(req.file.buffer);
         } catch (ocrErr) {
           console.warn('OCR fallback error:', ocrErr.message);
         }
@@ -711,8 +712,8 @@ const parseReportPDF = async (req, res, next) => {
       extractionMethod,
       metadata: {
         labName: metadata.labName,
-        testDate: metadata.testDate.toISOString().split('T')[0],
-        collectionDate: metadata.testDate.toISOString().split('T')[0],
+        testDate: metadata.testDate ? metadata.testDate.toISOString().split('T')[0] : null,
+        collectionDate: metadata.testDate ? metadata.testDate.toISOString().split('T')[0] : null,
         sampleType: metadata.sampleType,
         fileName: req.file.originalname,
         fileSize: req.file.size

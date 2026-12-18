@@ -84,7 +84,11 @@ const getVitalsGrid = (parameters = []) => {
       const bodySys = (p.bodySystem || '').toLowerCase();
       return (
         bodySys === sys.key ||
-        sys.matchKeywords.some((kw) => name.includes(kw) || panel.includes(kw))
+        sys.matchKeywords.some((kw) => {
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const wordRegex = new RegExp(`\\b${escaped}\\b`, 'i');
+          return wordRegex.test(name) || wordRegex.test(panel);
+        })
       );
     });
 

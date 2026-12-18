@@ -24,6 +24,11 @@ const requestLink = async (req, res, next) => {
       return res.status(404).json({ message: 'No doctor found with this unique code' });
     }
 
+    const doctorProfile = await DoctorProfile.findOne({ user: doctorUser._id });
+    if (!doctorProfile || doctorProfile.verificationStatus !== 'verified') {
+      return res.status(403).json({ message: 'This doctor is pending verification and cannot receive link requests yet.' });
+    }
+
     // Check existing link
     let existingLink = await Link.findOne({
       doctor: doctorUser._id,
@@ -112,7 +117,7 @@ const updateLinkStatus = async (req, res, next) => {
     const { id } = req.params;
     const { status } = req.body;
 
-    if (!['active', 'revoked', 'pending'].includes(status)) {
+    if (!['active', 'revoked'].includes(status)) {
       return res.status(400).json({ message: 'Invalid status provided' });
     }
 
@@ -123,6 +128,10 @@ const updateLinkStatus = async (req, res, next) => {
 
     if (link.doctor.toString() !== req.user.id) {
       return res.status(403).json({ message: 'Only the specified doctor can update this link status' });
+    }
+
+    if (link.status !== 'pending') {
+      return res.status(400).json({ message: 'Only pending link requests can be accepted or rejected' });
     }
 
     link.status = status;

@@ -12,7 +12,7 @@ const steps = [
     stepNumber: '02',
     icon: Cpu,
     title: 'Smart Extraction & Clinical Scoring',
-    description: 'LabLens instantly extracts biomarker values, normalizes units, maps age- and sex-adjusted reference intervals, and computes an overall 100-point Health Score.'
+    description: 'LabLens extracts biomarker values, maps age- and sex-adjusted reference intervals, and computes an overall 100-point Health Score.'
   },
   {
     stepNumber: '03',
@@ -51,7 +51,7 @@ const HowItWorks = () => {
               <div className="step-checklist">
                 <div className="step-check-item">
                   <CheckCircle2 size={14} className="text-success" aria-hidden="true" />
-                  <span>{idx === 0 ? 'Supports major diagnostic labs' : idx === 1 ? 'Age & sex specific reference ranges' : 'Export & doctor link ready'}</span>
+                  <span>{idx === 0 ? 'Supports major diagnostic labs' : idx === 1 ? 'Age & sex specific reference ranges' : 'Print / PDF & doctor link ready'}</span>
                 </div>
               </div>
             </div>
